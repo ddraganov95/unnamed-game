@@ -1,6 +1,6 @@
 package game
 
-//Log Constants
+// Log Constants
 const (
 	LogInfo                      = "[*]"
 	LogSuccess                   = "[+]"
