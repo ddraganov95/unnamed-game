@@ -34,7 +34,7 @@ TEST_DB_NAME=terminal_dungeon_test go test -tags "integration faultinject" -run 
 
 - Go 1.27. Module name is `unnamed-game`. UUIDs use the standard library `uuid` package.
 - Goroutines that run game or request work start with `safe.Go`, and long-running loops wrap each item in `safe.Call`, so a panic ends only that game or event. A bare `go` is fine only for small plumbing (waiting on a WaitGroup or a context).
-- Game state changes happen on the game loop under `Game.Mu`. Other goroutines talk to a game through its channels (`EventChan`, with a reply channel when they need an answer), not by touching its fields.
+- One game = one game-loop goroutine. Everything else sends it input through its channels (`EventChan`, with a reply channel when an answer is needed), and the loop processes them in order for every player on its tick. Don't change game state from other goroutines. The few existing exceptions (`IdleTick`, `Destroy`, `Validate`, frame-stream setup) take `Game.Mu`; the loop holds it for the whole tick.
 - Sends to players must not block the loop: frames go out with a non-blocking send.
 - Logging is `log/slog` (JSON). Wrap errors with `fmt.Errorf("...: %w", err)`.
 - SQL lives in `internal/db`. Multi-step writes use PL/pgSQL functions (`schema/02_functions`, called with `QueryOne` / `CallFunction`), pgx batches or `COPY`, inside one transaction.
