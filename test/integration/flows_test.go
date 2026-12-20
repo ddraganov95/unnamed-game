@@ -10,9 +10,9 @@ import (
 	"net/http"
 	"os"
 	"strconv"
+	"strings"
 	"sync"
 	"testing"
-	"strings"
 	"time"
 
 	"unnamed-game/internal/server"

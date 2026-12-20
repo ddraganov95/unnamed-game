@@ -77,6 +77,7 @@ func CreateHealth(maxHealth int) Health {
 		MaxHealth:     maxHealth,
 	}
 }
+
 // startPlayTime marks the player as connected from now (no-op if already).
 func (player *Player) startPlayTime() {
 	if player.playStart.IsZero() {

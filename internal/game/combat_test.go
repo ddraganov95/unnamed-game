@@ -2,7 +2,6 @@ package game
 
 import (
 	"testing"
-
 )
 
 func TestDealDamageIgnoresSameTeam(t *testing.T) {
