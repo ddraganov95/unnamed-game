@@ -48,9 +48,14 @@ TEST_DB_NAME=terminal_dungeon_test go test -tags "integration faultinject" -run 
 
 ## Working rules
 
+Make the smallest change that does the job.
+
 - Change only what the task needs. No drive-by refactors, renames or reformatting of code you aren't otherwise touching; suggest them separately instead.
+- If you need to touch files the task didn't point to, say which and why before continuing.
+- If the change needs a new file, type or exported function, say why before adding it.
+- Reuse an existing function or pattern before writing a new one. No options, parameters or interfaces the task doesn't need now.
 - Don't extract a helper that has one caller, unless its name makes the caller clearer.
-- Validate input once, at the boundary that owns it (HTTP handler, WebSocket reader). Don't re-check it inside `internal/game`.
+- Validate input once, at the boundary that owns it (HTTP handler, WebSocket reader). Don't re-check it inside `internal/game` or guard against states that can't happen.
 - Before adding complexity for a speculative race or security case, describe the failure mode, how likely it is and what it costs, and ask first.
 - Comments explain non-obvious reasons and constraints in plain sentences, not what the next line does (see `internal/safe/safe.go`).
 - Never print `.env` contents or commit it; it holds DB credentials.
